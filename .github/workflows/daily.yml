@@ -1,8 +1,7 @@
 name: Daily video
 
+# API-key route (all in GitHub). Not scheduled: the daily Claude task route is used instead.
 on:
-  schedule:
-    - cron: "30 6 * * *"   # 12:00 IST every day; videos go public at the times in config/channel.yaml
   workflow_dispatch:
     inputs:
       dry_run:

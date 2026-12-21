@@ -93,11 +93,47 @@ def probe(out_dir: Path) -> None:
         print(f"sample PDF {len(pdf)} bytes from {grs[0].pdf_url}")
 
 
+def fill_inbox(inbox: Path, max_pdfs: int = 10, keep_days: int = 7) -> None:
+    """Download new, not-yet-covered GRs into inbox/<date>/ for the daily Claude task."""
+    import json
+    import shutil
+    from datetime import date, timedelta
+
+    state_path = Path(__file__).resolve().parent.parent / "brain" / "state.json"
+    seen = set()
+    if state_path.exists():
+        seen = set(json.loads(state_path.read_text(encoding="utf-8")).get("seen_gr_ids", []))
+    inbox.mkdir(parents=True, exist_ok=True)
+    for old in inbox.iterdir():
+        try:
+            if old.is_dir() and date.fromisoformat(old.name) < date.today() - timedelta(days=keep_days):
+                shutil.rmtree(old)
+        except ValueError:
+            pass
+    already = {p.stem for p in inbox.glob("*/*.pdf")}
+    new = [g for g in list_recent() if g.id not in seen and g.id not in already][:max_pdfs]
+    day = inbox / date.today().isoformat()
+    day.mkdir(exist_ok=True)
+    index_path = day / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else []
+    for g in new:
+        try:
+            (day / f"{g.id}.pdf").write_bytes(download_pdf(g))
+            index.append(asdict(g))
+        except Exception as e:  # noqa: BLE001
+            print(f"skip {g.pdf_url}: {e}")
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(new)} new GRs saved to {day}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--probe", metavar="DIR", help="save a snapshot of the GR site to DIR")
+    ap.add_argument("--inbox", metavar="DIR", help="download new GR PDFs into DIR/<date>/")
     args = ap.parse_args()
-    if args.probe:
+    if args.inbox:
+        fill_inbox(Path(args.inbox))
+    elif args.probe:
         probe(Path(args.probe))
     else:
         for g in list_recent():

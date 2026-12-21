@@ -141,6 +141,58 @@ def _finish(state: dict, out: Path, report: list, ok: bool) -> None:
     print(text)
 
 
+def publish_plan(plan_path: str, dry_run: bool) -> int:
+    """Make and upload videos from a plan the daily Claude task already wrote and checked.
+
+    The plan folder must hold plan.json, review.json (the Controller's verdict) and meta.json
+    ({"gr_id": ..., "pdf_url": ...}). Nothing is made unless review.json says passed.
+    """
+    from .models import Review, VideoPlan
+
+    cfg = load()
+    state = brain.load()
+    folder = Path(plan_path).parent if plan_path.endswith(".json") else Path(plan_path)
+    if (folder / "published.json").exists():
+        print(f"{folder} already published")
+        return 0
+    plan = VideoPlan.model_validate_json((folder / "plan.json").read_text(encoding="utf-8"))
+    review = Review.model_validate_json((folder / "review.json").read_text(encoding="utf-8"))
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    if not review.passed or review.factual_errors or review.score < cfg["controller"]["min_score"]:
+        print(f"Controller did not pass {folder}; nothing made.")
+        return 0
+
+    out = OUT_DIR / folder.name
+    files = video.build(plan, cfg, out)
+    (out / "plan.json").write_text(writer.plan_text(plan), encoding="utf-8")
+    report = [f"# Publish {folder.name}", f"GR {meta.get('gr_id')} {meta.get('pdf_url', '')}",
+              f"Controller score {review.score}. {review.summary}",
+              f"Long video {files['long_seconds']:.0f}s, Short {files['short_seconds']:.0f}s"]
+    tags = list(dict.fromkeys(cfg["youtube"]["default_tags"] + plan.tags))
+    record = {"gr_id": meta.get("gr_id"), "gr_number": plan.gr_number, "title": plan.title_mr,
+              "pdf_url": meta.get("pdf_url"), "made_at": brain.now_iso(), "views": None}
+    if dry_run:
+        report.append("Dry run: nothing uploaded.")
+    else:
+        long_id = youtube.upload(
+            cfg, files["long"], title=plan.title_mr, description=plan.description_mr, tags=tags,
+            when_utc=youtube.publish_at(cfg, cfg["schedule"]["publish_time"]), thumbnail=files["thumbnail"],
+        )
+        short_id = youtube.upload(
+            cfg, files["short"], title=f"{plan.title_mr[:85]} #Shorts",
+            description=plan.description_mr + f"\n\nपूर्ण व्हिडिओ: https://youtu.be/{long_id}", tags=tags,
+            when_utc=youtube.publish_at(cfg, cfg["schedule"]["short_publish_time"]),
+        )
+        record.update({"youtube_id": long_id, "short_id": short_id})
+        report.append(f"Uploaded and scheduled: https://youtu.be/{long_id} and https://youtu.be/{short_id}")
+        (folder / "published.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        state["videos"].append(record)
+    if meta.get("gr_id") and meta["gr_id"] not in state["seen_gr_ids"]:
+        state["seen_gr_ids"].append(meta["gr_id"])
+    _finish(state, out, report, ok=True)
+    return 0
+
+
 def stats() -> int:
     state = brain.load()
     ids = [v["youtube_id"] for v in state["videos"] if v.get("youtube_id")]
@@ -161,5 +213,10 @@ if __name__ == "__main__":
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--pdf")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--plan", help="publish a plan folder written by the daily Claude task")
     a = ap.parse_args()
-    sys.exit(stats() if a.stats else run(a))
+    if a.stats:
+        sys.exit(stats())
+    if a.plan:
+        sys.exit(publish_plan(a.plan, a.dry_run))
+    sys.exit(run(a))

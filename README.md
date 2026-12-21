@@ -1,5 +1,10 @@
 # महा GR कट्टा autopilot
 
+**How it runs (no API key):** at 10:00 IST the "Fetch new GRs" workflow saves new GR PDFs to
+`inbox/`. A daily Claude scheduled task (instructions in `DAILY_TASK.md`) picks a GR, writes the
+script and fact-checks it, then pushes `plans/<date>/`. That push starts "Make and upload videos".
+The older all-in-GitHub route (`Daily video`, needs `ANTHROPIC_API_KEY`) is kept for manual use.
+
 Every day this repo finds a new Maharashtra government GR, explains it in simple Marathi,
 fact-checks the script against the GR, makes a long video, a Short and a thumbnail, and
 schedules them on YouTube. It runs on GitHub Actions, so no computer needs to stay on.
@@ -23,7 +28,7 @@ Add these in **Settings > Secrets and variables > Actions > New repository secre
 
 | Secret | Where it comes from |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | console.anthropic.com > API keys |
+| `ANTHROPIC_API_KEY` | Not needed for the daily Claude task route |
 | `ELEVENLABS_API_KEY` | elevenlabs.io > Profile > API keys (or use Google, below) |
 | `ELEVENLABS_VOICE_ID` | The voice you pick in ElevenLabs |
 | `GOOGLE_TTS_API_KEY` | Only if `voice.provider` is `google` in `config/channel.yaml` |

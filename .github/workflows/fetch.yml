@@ -1,0 +1,26 @@
+name: Fetch new GRs
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # 10:00 IST; the daily Claude task reads inbox/ after this
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python -m autopilot.fetch_gr --inbox inbox
+      - name: Commit the inbox
+        run: |
+          git config user.name "gr-autopilot"
+          git config user.email "gr-autopilot@users.noreply.github.com"
+          git add -A inbox
+          git diff --cached --quiet || (git commit -m "inbox: new GRs $(date -u +%F)" && git push)
