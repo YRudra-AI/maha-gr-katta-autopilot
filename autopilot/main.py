@@ -171,6 +171,10 @@ def publish_plan(plan_path: str, dry_run: bool) -> int:
     tags = list(dict.fromkeys(cfg["youtube"]["default_tags"] + plan.tags))
     record = {"gr_id": meta.get("gr_id"), "gr_number": plan.gr_number, "title": plan.title_mr,
               "pdf_url": meta.get("pdf_url"), "made_at": brain.now_iso(), "views": None}
+    import os
+    if not dry_run and (os.environ.get("VOICE_PROVIDER") or cfg["voice"]["provider"]) == "silent":
+        report.append("Voice is 'silent' (no voice key yet), so nothing was uploaded.")
+        dry_run = True
     if dry_run:
         report.append("Dry run: nothing uploaded.")
     else:
