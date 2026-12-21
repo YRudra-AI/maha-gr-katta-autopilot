@@ -218,7 +218,11 @@ if __name__ == "__main__":
     ap.add_argument("--pdf")
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--plan", help="publish a plan folder written by the daily Claude task")
+    ap.add_argument("--check-youtube", action="store_true", help="check the YouTube login secrets")
     a = ap.parse_args()
+    if a.check_youtube:
+        print("YouTube login OK, channel:", youtube.whoami())
+        sys.exit(0)
     if a.stats:
         sys.exit(stats())
     if a.plan:

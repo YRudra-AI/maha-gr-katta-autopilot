@@ -77,3 +77,10 @@ def views(video_ids: List[str]) -> Dict[str, int]:
         for item in resp.get("items", []):
             result[item["id"]] = int(item["statistics"].get("viewCount", 0))
     return result
+
+
+def whoami() -> str:
+    """Confirms the stored login works: returns the channel it can upload to."""
+    resp = _service().channels().list(part="snippet", mine=True).execute()
+    items = resp.get("items", [])
+    return ", ".join(f"{i['snippet']['title']} ({i['id']})" for i in items) or "no channel on this account"
