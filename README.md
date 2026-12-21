@@ -29,6 +29,13 @@ Add these in **Settings > Secrets and variables > Actions > New repository secre
 | `GOOGLE_TTS_API_KEY` | Only if `voice.provider` is `google` in `config/channel.yaml` |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Run `scripts/get_youtube_token.py` once (instructions inside) |
 
+**YouTube token from a phone (no computer):** in Google Cloud, create an OAuth client of type
+"Web application" with redirect URI `https://developers.google.com/oauthplayground`, publish the
+OAuth consent screen to "In production" (in "Testing", tokens expire after 7 days), then in the
+OAuth Playground use your own credentials, authorize the scopes
+`https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`,
+and exchange the code for a refresh token.
+
 Then open **Actions > Daily video > Run workflow** with "dry run" ticked to test without uploading.
 The videos appear under the run's artifacts.
 
