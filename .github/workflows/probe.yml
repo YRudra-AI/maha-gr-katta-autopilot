@@ -1,0 +1,27 @@
+name: Probe GR site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Snapshot the GR site
+        run: python -m autopilot.fetch_gr --probe probe || true
+      - name: Save the snapshot to the probe branch
+        run: |
+          git config user.name "gr-autopilot"
+          git config user.email "gr-autopilot@users.noreply.github.com"
+          git checkout -B probe
+          git add -f probe
+          git commit -m "probe: GR site snapshot $(date -u +%FT%TZ)" || true
+          git push -f origin probe

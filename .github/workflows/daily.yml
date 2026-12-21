@@ -1,0 +1,67 @@
+name: Daily video
+
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 12:00 IST every day; videos go public at the times in config/channel.yaml
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the video but don't upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0
+      - run: pip install -r requirements.txt
+      - name: Make and upload today's video
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m autopilot.main --dry-run
+          else
+            python -m autopilot.main
+          fi
+      - name: Save the brain
+        if: always()
+        run: |
+          git config user.name "gr-autopilot"
+          git config user.email "gr-autopilot@users.noreply.github.com"
+          git add brain/state.json
+          git diff --cached --quiet || (git commit -m "brain: run $(date -u +%F)" && git push)
+      - name: Keep today's files for 7 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: output-${{ github.run_id }}
+          path: |
+            out/*/long.mp4
+            out/*/short.mp4
+            out/*/thumbnail.jpg
+            out/*/plan.json
+            out/*/report.md
+          retention-days: 7
+          if-no-files-found: ignore

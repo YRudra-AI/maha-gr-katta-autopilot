@@ -1,0 +1,31 @@
+name: Weekly stats
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays 08:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pull view counts into the brain
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m autopilot.main --stats
+      - run: |
+          git config user.name "gr-autopilot"
+          git config user.email "gr-autopilot@users.noreply.github.com"
+          git add brain/state.json
+          git diff --cached --quiet || (git commit -m "brain: weekly stats" && git push)

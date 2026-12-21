@@ -1,0 +1,42 @@
+# महा GR कट्टा autopilot settings. Edit these, commit, and the next daily run uses them.
+
+channel:
+  name: "महा GR कट्टा"
+  url: "https://youtube.com/@aapalagrkatta"
+  language: "mr"
+  audience: "Common people in Maharashtra: farmers, students, workers, women, senior citizens, small business owners"
+
+schedule:
+  timezone: "Asia/Kolkata"
+  publish_time: "18:00"        # Long video goes public at this local time
+  short_publish_time: "19:30"  # Short goes public at this local time
+
+claude:
+  model: "claude-opus-5-5"
+  effort: "high"
+
+controller:
+  min_score: 8            # out of 10; below this the video is rejected
+  max_rewrites: 2         # script rewrites per GR before trying the next GR
+  max_grs_per_day: 3      # GRs to try before giving up for the day
+
+video:
+  long_target_minutes: [4, 8]
+  short_max_seconds: 58
+  brand_color: "#E8641B"      # saffron
+  dark_color: "#14213D"
+  light_color: "#FFFFFF"
+
+voice:
+  provider: "elevenlabs"      # elevenlabs | google | silent (silent = test runs only)
+  elevenlabs:
+    voice_id: ""              # set after you pick a voice in ElevenLabs
+    model_id: "eleven_v3"
+  google:
+    voice_name: "mr-IN-Chirp3-HD-Charon"
+    speaking_rate: 1.0
+
+youtube:
+  category_id: "25"           # News & Politics
+  contains_synthetic_media: false   # AI narration of real facts; no realistic fake people or events
+  default_tags: ["GR", "शासन निर्णय", "महाराष्ट्र शासन", "सरकारी योजना", "Maharashtra GR"]
