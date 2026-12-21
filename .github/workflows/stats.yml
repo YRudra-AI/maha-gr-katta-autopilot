@@ -28,4 +28,4 @@ jobs:
           git config user.name "gr-autopilot"
           git config user.email "gr-autopilot@users.noreply.github.com"
           git add brain/state.json
-          git diff --cached --quiet || (git commit -m "brain: weekly stats" && git push)
+          git diff --cached --quiet || (git commit -m "brain: weekly stats" && git pull --rebase -q && git push)
