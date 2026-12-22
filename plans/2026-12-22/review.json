@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "description_mr: gr.maharashtra.gov.in हे संकेतस्थळ या GR मध्ये नाही; GR मध्ये फक्त www.maharashtra.gov.in दिले आहे (पृष्ठ ३, परिच्छेद ६). Minor; not a benefit, date or eligibility claim.",
+   "fix": "'मूळ शासन निर्णय www.maharashtra.gov.in वर नक्की वाचा' असे लिहा, किंवा gr.maharashtra.gov.in हे चॅनेलने स्वतः दिलेले संकेतस्थळ म्हणून ठेवा."
+  },
+  {
+   "problem": "long_sections[0] आणि short_sections[0]: 'सरकारने ... निधी दिला आहे' हे GR च्या 'वितरीत करण्यात येत आहे' पेक्षा किंचित पुढचे वाटते; पैसे आधीच मिळाले असा समज होऊ शकतो. Later narration clarifies it.",
+   "fix": "'निधी दिला आहे' ऐवजी 'निधी वितरित करण्यात येत आहे' लिहा."
+  },
+  {
+   "problem": "tags: 'शेतकरी अनुदान' हा शब्द ढोबळ आहे; ही रक्कम MSP आणि बाजार समिती दरातील फरक आहे, सर्वसाधारण अनुदान नाही.",
+   "fix": "'हमीभाव फरक रक्कम' असा टॅग वापरा."
+  }
+ ],
+ "summary": "Every number, date, amount, department and eligibility condition in the plan was checked against all three GR pages and matches: GR number, 21 December 2026, Rs 9,11,35,582, Rs 25 crore provision, 3 November 2026 meeting, 2018-19 start, 2025-26 seed production through Mahabeej or National Seeds Corporation, DBT to Aadhaar-linked accounts, and computer code. All 17 gr_quote entries are in the GR and support their claims. The script correctly says the per-farmer amount, application process, documents and payment date are not in the GR. Long narration is 579 words (about 4.5 minutes at 130 wpm); the Short is 82 words. Title and thumbnail are accurate and do not repeat the past video's angle or pattern. The Marathi is simple and natural. Only minor wording suggestions remain."
+}
