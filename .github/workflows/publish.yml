@@ -40,7 +40,7 @@ jobs:
           if [ -n "${{ inputs.plan }}" ]; then
             echo "dir=${{ inputs.plan }}" >> "$GITHUB_OUTPUT"
           else
-            dir=$(ls -d plans/*/ | sort | tail -1)
+            dir=$(ls -d plans/20*/ | sort | tail -1)  # dated folders only; "sample-..." sorts after dates
             echo "dir=${dir%/}" >> "$GITHUB_OUTPUT"
           fi
       - name: Make and upload
