@@ -1,0 +1,11 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {"problem": "Long section 3 says 'हे काम ... राज्य व्यवस्थापन कक्ष पाहणार आहे' (future tense), but the GR preamble (page 1) says this office already implements the scheme in Maharashtra. A viewer may think it is a newly assigned office.", "fix": "Change to: 'हे काम नवी मुंबईत खारघर इथल्या ग्राम विकास भवनातला राज्य व्यवस्थापन कक्ष पाहतो.'"},
+  {"problem": "Long section 6 has a choppy fragment that is hard to follow by ear: 'आकांक्षित जिल्हे, म्हणजे ... निवडलेले जिल्हे. तिथले, आणि जनजाती प्रवर्गातले, म्हणजे आदिवासी समाजातले लाभार्थी ...'.", "fix": "Change to: 'आकांक्षित जिल्ह्यांतले आणि जनजाती प्रवर्गातले, म्हणजे आदिवासी समाजातले, लाभार्थी यात सहभागी व्हावेत, यासाठी विशेष प्रयत्न करायला सांगितलं आहे. आकांक्षित जिल्हे म्हणजे सरकारने विकासाकडे विशेष लक्ष देण्यासाठी निवडलेले जिल्हे.'"},
+  {"problem": "The Short mentions starting the employment process but leaves out its date, although the same Short gives the training date.", "fix": "Optional: in Short section 2 say '... उपलब्ध करून देण्याची प्रक्रिया एकतीस मार्च दोन हजार अठ्ठावीसपर्यंत सुरू करायची आहे.' The Short stays well under 140 words."}
+ ],
+ "summary": "All four GR pages were viewed and the whole plan was checked. The GR number, date, department, reference code, age group (18-35, rural), target (31,314), dates (25 Sep 2014, 1 Apr 2025, 31 Dec 2027, 31 Mar 2028), 20% captive share and funds (679.88 = 407.93 + 271.95 crore, 60:40) all match the GR. Every gr_quote is in the GR and supports its claim. The statements that the GR does not mention the application method or date, documents, education condition, courses, centres, fees, allowance, agency names or district list are correct. The script clearly says a job is not guaranteed and that 31 Dec 2027 is not an application deadline. The title and thumbnail are honest and do not repeat a past video's angle or pattern. The long narration is 602 words (about 4.6 minutes) and the Short is 80 words, both within limits. The Marathi is natural and simple; only minor wording improvements are suggested."
+}
