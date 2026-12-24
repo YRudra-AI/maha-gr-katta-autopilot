@@ -1,0 +1,24 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "Title and thumbnail say 'धारावी प्रकल्पबाधित', so people living inside Dharavi may think these rules are for them. The GR covers residents of the lands made available for the project in the Mumbai Metropolitan Region. The narration says so but does not draw the contrast. Not blocking.",
+   "fix": "Optional: in section 2, change the sentence to 'हे नियम धारावी प्रकल्पासाठी दिलेल्या या जमिनींवरच्या रहिवाशांसाठी आहेत.'"
+  },
+  {
+   "problem": "Section '४५ दिवस आणि पाच वर्षे' says 'नव्या इमारतीचं भोगवटा प्रमाणपत्र'. GR point 10 refers to the occupation certificate of the rehabilitated flat or commercial unit. Small wording difference.",
+   "fix": "Change to 'नव्या घराचं किंवा गाळ्याचं भोगवटा प्रमाणपत्र'"
+  },
+  {
+   "problem": "The same section lists only sale, mortgage and lease; GR point 10 also bars any other transfer without prior permission. Correct but incomplete.",
+   "fix": "Optional: add 'किंवा इतर कोणत्याही प्रकारे दुसऱ्याच्या नावावर करता येणार नाही'"
+  },
+  {
+   "problem": "Short section 2 omits the cut-off date and the use of the structure, both named in GR point 9.",
+   "fix": "Optional: add them to the list of factors."
+  }
+ ],
+ "summary": "Checked against all 6 GR page images. GR number, date, department, code, the three benefit groups, cut-off dates, areas, 45-day and 5-year periods, transit rent, shifting costs, evidence and appeal provisions match. Every facts quote is in the GR and supports its claim. The 'not in this GR' statements hold. Title is not clickbait. Long 739 words, Short 87 words, both within limits. Listed issues are optional refinements."
+}
