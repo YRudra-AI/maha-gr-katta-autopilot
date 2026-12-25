@@ -21,9 +21,10 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GR-explainer-bot/1.0)"}
 TIMEOUT = 60
 
 # GR file names are a 17-18 digit "unique code" whose first 8 digits are the date.
-GR_CODE = re.compile(r"(\d{16,22})")
+GR_CODE = re.compile(r"(\d{16,20})")
 # The site (since 24 Dec 2026) links PDFs as /gr/<code>/mr and /gr/<code>/en; we want the Marathi one.
-GR_LINK = re.compile(r"/gr/\d{16,22}/mr/?$")
+# Real codes have 18 digits; the listing also shows an old 21-digit entry whose PDF is missing (404).
+GR_LINK = re.compile(r"/gr/20\d{16}/mr/?$")
 ROW_DATE = re.compile(r"^(\d{2})-(\d{2})-(\d{4})$")
 
 
@@ -55,7 +56,7 @@ def parse_listing(html: str, base_url: str = LISTING_URL) -> List[GR]:
             continue
         seen.add(gr_id)
         row = a.find_parent("tr")
-        cells = [c.get_text(" ", strip=True) for c in row.find_all("td")] if row else []
+        cells = [c.get_text(" ", strip=True) for c in row.find_all("td") if a not in c.find_all("a")] if row else []
         title = max(cells, key=len) if cells else _row_text(a)
         department = cells[1] if len(cells) > 2 else ""
         printed = next((d for d in map(ROW_DATE.match, cells) if d), None)
