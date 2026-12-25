@@ -16,12 +16,15 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-LISTING_URL = "https://gr.maharashtra.gov.in/1145/Government-Resolutions"
+LISTING_URL = "https://gr.maharashtra.gov.in/gr"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GR-explainer-bot/1.0)"}
 TIMEOUT = 60
 
 # GR file names are a 17-18 digit "unique code" whose first 8 digits are the date.
-GR_CODE = re.compile(r"(\d{16,20})")
+GR_CODE = re.compile(r"(\d{16,22})")
+# The site (since 24 Dec 2026) links PDFs as /gr/<code>/mr and /gr/<code>/en; we want the Marathi one.
+GR_LINK = re.compile(r"/gr/\d{16,22}/mr/?$")
+ROW_DATE = re.compile(r"^(\d{2})-(\d{2})-(\d{4})$")
 
 
 @dataclass
@@ -43,7 +46,7 @@ def parse_listing(html: str, base_url: str = LISTING_URL) -> List[GR]:
     found, seen = [], set()
     for a in soup.find_all("a", href=True):
         href = a["href"]
-        if ".pdf" not in href.lower():
+        if ".pdf" not in href.lower() and not GR_LINK.search(href):
             continue
         url = urljoin(base_url, href)
         m = GR_CODE.search(href)
@@ -55,7 +58,11 @@ def parse_listing(html: str, base_url: str = LISTING_URL) -> List[GR]:
         cells = [c.get_text(" ", strip=True) for c in row.find_all("td")] if row else []
         title = max(cells, key=len) if cells else _row_text(a)
         department = cells[1] if len(cells) > 2 else ""
-        date = gr_id[:8] if m else ""
+        printed = next((d for d in map(ROW_DATE.match, cells) if d), None)
+        if printed:
+            date = "".join(reversed(printed.groups()))
+        else:
+            date = gr_id[:8] if m else ""
         found.append(GR(gr_id, title, department, date, url))
     return found
 
@@ -63,7 +70,11 @@ def parse_listing(html: str, base_url: str = LISTING_URL) -> List[GR]:
 def list_recent() -> List[GR]:
     resp = requests.get(LISTING_URL, headers=HEADERS, timeout=TIMEOUT)
     resp.raise_for_status()
-    return parse_listing(resp.text, resp.url)
+    grs = parse_listing(resp.text, resp.url)
+    if not grs:
+        # The listing always shows recent GRs, so none means the site layout changed: fail loudly.
+        raise RuntimeError(f"No GR links found at {resp.url}; the site layout may have changed")
+    return grs
 
 
 def download_pdf(gr: GR) -> bytes:
