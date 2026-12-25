@@ -1,0 +1,12 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {"problem": "thumbnail_text_mr 'परीक्षा, निकालाच्या तक्रारींसाठी कक्ष' does not say which university, so students of other universities may think it applies to them. The title does name it, so this is not misleading overall.", "fix": "Optional: use 'लोणेरे विद्यापीठ: परीक्षा, निकालाच्या तक्रारींसाठी कक्ष'."},
+  {"problem": "Section 1 and the Short's second heading say 'पंधरा दिवसांनी', while section 7 and the Short's narration say 'पंधरा दिवसांत'. The GR says 'दर १५ दिवसात'. The meaning is the same, but the wording is inconsistent.", "fix": "Optional: use 'दर १५ दिवसांत बैठक' / 'दर पंधरा दिवसांत' everywhere."},
+  {"problem": "The description names gr.maharashtra.gov.in, which is not in this GR; the GR names only www.maharashtra.gov.in. It is a pointer to the source, not a claim about the GR.", "fix": "Optional: keep only www.maharashtra.gov.in."},
+  {"problem": "The long narration is 526 words, about 4 minutes at 130 words a minute, which is at the lower edge of the accepted range.", "fix": "No change needed; do not cut it further."}
+ ],
+ "summary": "All three GR pages were checked against the plan. The GR number, date, department, reference code, six regions, committee members, 15-day meeting and 7-day action rule, monthly and two-monthly reports, pro-vice-chancellor's role and six-month term all match the GR. Every gr_quote is in the GR and supports its claim. The script does not overpromise: it says orders are still to be issued, that a result in the student's favour is not guaranteed, and that the GR gives no link, address or form. The Marathi is simple and natural, the title is honest and does not repeat a past video, and both lengths are acceptable. Only optional polish remains."
+}
