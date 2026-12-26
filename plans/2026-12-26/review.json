@@ -1,0 +1,32 @@
+{
+ "passed": true,
+ "score": 8,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "Long section 6 heading 'वीज जोडणी पंधरा दिवसांत' drops the qualifiers. GR 6.3 says necessary action is to be taken to provide the connection within at most 15 days, subject to rules and technical feasibility. Only the heading reads like a guarantee.",
+   "fix": "Change the heading to 'वीज जोडणीसाठी १५ दिवसांत कार्यवाही'."
+  },
+  {
+   "problem": "Long section 4 and the Short say cable can go on existing poles. GR 3.1 directs cooperation subject to applicable rules and the power company's technical conditions; those conditions are not mentioned.",
+   "fix": "Say 'लागू नियम आणि वीज कंपनीच्या तांत्रिक अटी पाळून ... खांबांवरून केबल टाकण्यासाठी वीज कंपन्यांनी सहकार्य करायचं आहे.'"
+  },
+  {
+   "problem": "Long section 5 says theft or damage must be reported to महानेट कंपनी only. GR 5.2 says MDIL and the concerned implementing agency. An omission, not a wrong statement.",
+   "fix": "Say 'तातडीने महानेट कंपनीला आणि संबंधित अंमलबजावणी यंत्रणेला कळवायचं आहे.'"
+  },
+  {
+   "problem": "Long section 3 point 'प्रकल्पाच्या अर्जांना प्रवेश शुल्क नाही' leaves out 'अन्य शुल्क' and turns a directive into a flat statement. The narration is correct.",
+   "fix": "Use 'प्रकल्पाच्या अर्जांवर प्रवेश किंवा अन्य शुल्क आकारू नये'."
+  },
+  {
+   "problem": "Sections 7 and 8 suggest checking with the Gram Panchayat; this is not in the GR. Harmless and not attributed to the GR.",
+   "fix": "Optional: add 'ही आमची सूचना आहे, GR मधली नाही'."
+  },
+  {
+   "problem": "'यांचा GR मध्ये उल्लेख नाही' followed by 'यांचाही उल्लेख नाही' in section 7 is slightly repetitive.",
+   "fix": "Optional rewording."
+  }
+ ],
+ "summary": "Checked against all six GR page images. GR number, date, department, संकेतांक, 7-day and 15-day periods, fee directive, deemed permission, pole use, building space, 24/7 access, equipment care, Energy Department role and review provisions all match. Every gr_quote is a contiguous GR excerpt that supports its claim. Long narration 580 words, Short 80. Title and thumbnail are honest and do not repeat past titles. Remaining points are small precision and wording improvements; none is a factual error."
+}
