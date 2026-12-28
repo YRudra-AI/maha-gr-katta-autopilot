@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "The thumbnail text does not say that this concerns one college only. The title makes it clear, so it is not misleading.",
+   "fix": "Optional: 'काशीबाई नवले मेडिकल: विद्यार्थ्यांचं स्थलांतर'"
+  },
+  {
+   "problem": "The description sends viewers to gr.maharashtra.gov.in, while the GR (para 6) names www.maharashtra.gov.in.",
+   "fix": "Optional: use www.maharashtra.gov.in, or mention both."
+  },
+  {
+   "problem": "The title is 88 characters, so its last part may be cut off in some YouTube views.",
+   "fix": "Optional shorter title: 'काशीबाई नवले मेडिकल: विद्यार्थ्यांच्या स्थलांतराला मान्यता, स्थलांतर शुल्क नाही'"
+  }
+ ],
+ "summary": "Re-read the whole revised plan against the four GR pages; no factual errors found. Title, NMC eligibility line, extended quotes and final-permission wording all match the GR. GR number, date, department, code, 24 colleges, 5% and 10% limits, allotment, reservation, fee, scholarship, stipend, refund and documents claims are correct. Long narration 609 words, Short 71 words, both within limits. Marathi is clear and natural, and the angle does not repeat a past video. Remaining issues are optional improvements."
+}
