@@ -1,0 +1,20 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "Long section 1: the pronoun 'तिचं नाव आहे' follows the sentence '...तर ही माहिती त्यांच्यासाठी आहे', so it sounds as if it refers to 'माहिती' instead of 'योजना'. Minor clarity issue, not factual.",
+   "fix": "Replace 'तिचं नाव आहे, मॅनहोलकडून मशिनहोलकडे.' with 'या योजनेचं नाव आहे, मॅनहोलकडून मशिनहोलकडे.'"
+  },
+  {
+   "problem": "Long section 5: 'म्हणजे निधी काढताना आणि तो खर्च करताना, दोन्ही वेळी हे नियम लागू आहेत.' repeats the section's opening sentence. Minor redundancy.",
+   "fix": "Optional: delete the sentence."
+  },
+  {
+   "problem": "Long section 7 sends viewers to the 4 October 2024 GR to learn more. This GR confirms only that the 2024 GR contains guidelines and conditions; it does not say the 2024 GR explains benefits or eligibility. The script does not claim that it does, so this is only a caution.",
+   "fix": "Optional: add 'त्यात लाभ किंवा पात्रतेची माहिती आहे की नाही, हे या GR मध्ये सांगितलेलं नाही.'"
+  }
+ ],
+ "summary": "Passed. GR number, date, department, Rs 214 crore, FY 2026-27, computer code, both referenced GR dates, fund route, State Mission Director's role, conditions and 'unconditional' wording all match the two GR page images. All 14 quotes are in the GR and support their claims. Title and thumbnail are accurate, and the angle does not repeat a past video. Long narration 534 words, Short 68 words. (After this review, only the first listed wording fix was applied, exactly as given.)"
+}
