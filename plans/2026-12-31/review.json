@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "The Short's on-screen conditions do not show 75% attendance; it is spoken.",
+   "fix": "Optional: add 'किमान ७५% हजेरी' if a fourth point fits."
+  },
+  {
+   "problem": "The description names gr.maharashtra.gov.in, while the GR names www.maharashtra.gov.in. The APAAR ID explanation is also not in the GR. Both are harmless context.",
+   "fix": "Optional: no change needed."
+  }
+ ],
+ "summary": "Final version re-read in full by an independent checker against all 7 GR page images. GR number, date, department, amounts, enrolment limit, distances, attendance, start year, payment routes and exclusions all match, and every quote is in the GR. Long narration 540 words, Short 85 words. After this check only two sentences in long section 8 were swapped, exactly as the checker recommended; no wording changed."
+}
