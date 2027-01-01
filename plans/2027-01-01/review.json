@@ -1,0 +1,24 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {
+   "problem": "Section 9 (उपलब्ध मनुष्यबळातील ठाण्यांसाठी नियम): GR para 3 places 'यापुढे' at the start of the sentence, while the narration moves it next to the demand. The GR wording is slightly ambiguous; the reading is reasonable and not an error.",
+   "fix": "Optional: keep the GR word order and drop the second 'यापुढे'."
+  },
+  {
+   "problem": "Section 8 says 'हा निर्णय फक्त पदं निर्माण करण्याबद्दल आहे', but the GR also approves the recurring expenditure, as section 2 says.",
+   "fix": "Optional: 'हा निर्णय पदं निर्माण करण्याबद्दल आणि त्यांच्या खर्चाबद्दल आहे.'"
+  },
+  {
+   "problem": "The description sends viewers to gr.maharashtra.gov.in, but this GR names www.maharashtra.gov.in.",
+   "fix": "Optional: use 'www.maharashtra.gov.in', or mention both."
+  },
+  {
+   "problem": "The long narration is 544 words, about 4.2 minutes, near the lower limit.",
+   "fix": "No change required."
+  }
+ ],
+ "summary": "All 5 GR pages read as images and the whole plan checked. GR number, date, department, all post counts (77 + 83 = 160), costs (₹4,51,79,448 + ₹4,59,20,520 = ₹9,10,99,968), pay scales and background match the GR. The script says clearly that this is not a recruitment advertisement. Title and thumbnail are accurate. Long 544 words, Short 82 words. Only minor optional wording suggestions remain."
+}
