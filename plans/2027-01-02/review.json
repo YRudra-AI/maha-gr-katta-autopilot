@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "score": 9,
+ "factual_errors": [],
+ "other_issues": [
+  {"problem": "The title gives the total grant (६४.५५ लाख) but not that only ₹३२.२७ लाख is being released now. It is accurate because it says 'पहिला टप्पा मंजूर', but could be clearer.", "fix": "Optional: 'काटोल बाजार समितीत शेतकरी भवन: ६४.५५ लाखांपैकी ३२.२७ लाखांचा पहिला टप्पा मंजूर'."},
+  {"problem": "Long narration is 530 words, about 4.08 minutes at 130 words a minute: within the limit but at its lower edge.", "fix": "No change required; avoid cutting any more narration."}
+ ],
+ "summary": "Final version re-read in full against the three GR pages. The new thumbnail 'काटोल शेतकरी भवनासाठी निधी मंजूर' is accurate and no longer suggests the building already exists. The rewritten last sentence of long section 4 matches the GR (funds released so that work on the new building can start) and reads naturally. The GR number, date, department, unique code, all amounts (digits and Marathi words), dates, extension years and 50% calculations match the GR. All 13 gr_quotes are in the GR and support their claims, apart from immaterial spacing and line breaks. No spelling mistakes were found, and the angle does not repeat a past title. Long narration is 530 words (about 4.08 minutes); the Short is 72 words, or 81 with the hook. No required changes remain."
+}
